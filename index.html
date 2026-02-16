@@ -47,11 +47,13 @@
             align-items: center;
             padding: 30px 0;
             border-bottom: 1px solid rgba(255,255,255,0.05);
+            flex-wrap: wrap;
+            gap: 20px;
         }
 
         .logo {
             font-family: 'Playfair Display', serif;
-            font-size: 2.2rem;
+            font-size: clamp(1.6rem, 4vw, 2.2rem);
             font-weight: 700;
             background: linear-gradient(135deg, #ffd700, #ff8c00);
             -webkit-background-clip: text;
@@ -61,7 +63,8 @@
 
         .nav-links {
             display: flex;
-            gap: 40px;
+            gap: 30px;
+            flex-wrap: wrap;
         }
 
         .nav-links a {
@@ -69,9 +72,10 @@
             color: #ffffff;
             font-weight: 400;
             transition: 0.3s;
-            font-size: 1rem;
+            font-size: clamp(0.9rem, 2.5vw, 1rem);
             letter-spacing: 2px;
             position: relative;
+            white-space: nowrap;
         }
 
         .nav-links a::after {
@@ -98,6 +102,7 @@
             overflow: hidden;
             border-radius: 40px;
             cursor: pointer;
+            min-height: 300px;
         }
 
         .showreel video {
@@ -120,6 +125,8 @@
             align-items: center;
             opacity: 1;
             transition: 0.3s;
+            padding: 20px;
+            text-align: center;
         }
 
         .showreel:hover .showreel-overlay {
@@ -127,17 +134,18 @@
         }
 
         .showreel-title {
-            font-size: 5rem;
+            font-size: clamp(2rem, 8vw, 5rem);
             font-weight: 800;
             text-transform: uppercase;
-            letter-spacing: 10px;
+            letter-spacing: 5px;
             color: white;
             text-shadow: 0 0 30px rgba(255,215,0,0.5);
             margin-bottom: 20px;
+            word-break: break-word;
         }
 
         .showreel-play {
-            font-size: 5rem;
+            font-size: clamp(3rem, 10vw, 5rem);
             color: #ffd700;
             transition: 0.3s;
         }
@@ -150,14 +158,14 @@
         /* СТАТИСТИКА */
         .stats-grid {
             display: grid;
-            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
             gap: 30px;
             margin: 60px 0;
         }
 
         .stat-item {
             text-align: center;
-            padding: 40px;
+            padding: 40px 30px;
             background: rgba(255,255,255,0.03);
             border-radius: 30px;
             border: 1px solid rgba(255,215,0,0.1);
@@ -171,7 +179,7 @@
         }
 
         .stat-number {
-            font-size: 4rem;
+            font-size: clamp(2.5rem, 6vw, 4rem);
             font-weight: 800;
             background: linear-gradient(135deg, #ffd700, #ff8c00);
             -webkit-background-clip: text;
@@ -181,17 +189,18 @@
         }
 
         .stat-label {
-            font-size: 1.1rem;
+            font-size: clamp(0.9rem, 2.5vw, 1.1rem);
             color: #cccccc;
             letter-spacing: 2px;
             text-transform: uppercase;
+            word-break: break-word;
         }
 
         /* ФИЛЬТРЫ */
         .filters {
             display: flex;
             justify-content: center;
-            gap: 20px;
+            gap: 15px;
             margin: 50px 0;
             flex-wrap: wrap;
         }
@@ -200,14 +209,15 @@
             background: transparent;
             border: 2px solid #ffd700;
             color: #ffffff;
-            padding: 15px 40px;
+            padding: 12px 30px;
             border-radius: 60px;
-            font-size: 1rem;
+            font-size: clamp(0.85rem, 2.5vw, 1rem);
             font-weight: 600;
             cursor: pointer;
             transition: 0.3s;
             letter-spacing: 2px;
             text-transform: uppercase;
+            white-space: nowrap;
         }
 
         .filter-btn:hover,
@@ -219,7 +229,7 @@
         /* СЕТКА ПРОЕКТОВ */
         .projects-grid {
             display: grid;
-            grid-template-columns: repeat(auto-fit, minmax(400px, 1fr));
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
             gap: 30px;
             margin: 60px 0;
         }
@@ -253,7 +263,7 @@
             display: flex;
             flex-direction: column;
             justify-content: flex-end;
-            padding: 30px;
+            padding: 25px;
             opacity: 0;
             transition: 0.3s;
         }
@@ -263,24 +273,27 @@
         }
 
         .project-category {
-            font-size: 0.9rem;
+            font-size: 0.85rem;
             color: #ffd700;
             text-transform: uppercase;
             letter-spacing: 3px;
             margin-bottom: 10px;
+            word-break: break-word;
         }
 
         .project-title {
-            font-size: 1.8rem;
+            font-size: clamp(1.3rem, 4vw, 1.8rem);
             font-weight: 700;
             margin-bottom: 10px;
+            word-break: break-word;
         }
 
         .project-meta {
             display: flex;
-            gap: 20px;
+            gap: 15px;
             color: #cccccc;
-            font-size: 0.9rem;
+            font-size: 0.85rem;
+            flex-wrap: wrap;
         }
 
         .project-play {
@@ -288,7 +301,7 @@
             top: 50%;
             left: 50%;
             transform: translate(-50%, -50%);
-            font-size: 4rem;
+            font-size: 3rem;
             color: #ffd700;
             opacity: 0;
             transition: 0.3s;
@@ -311,6 +324,7 @@
             display: none;
             justify-content: center;
             align-items: center;
+            padding: 20px;
         }
 
         .player-section.active {
@@ -318,7 +332,7 @@
         }
 
         .player-container {
-            width: 80%;
+            width: 100%;
             max-width: 1000px;
         }
 
@@ -331,12 +345,13 @@
 
         .player-close {
             position: absolute;
-            top: 30px;
-            right: 40px;
+            top: 20px;
+            right: 30px;
             color: white;
-            font-size: 3rem;
+            font-size: 2.5rem;
             cursor: pointer;
             transition: 0.3s;
+            z-index: 1001;
         }
 
         .player-close:hover {
@@ -346,12 +361,23 @@
         .player-info {
             margin-top: 20px;
             color: white;
+            text-align: center;
+        }
+
+        .player-info h3 {
+            font-size: clamp(1.3rem, 4vw, 1.8rem);
+            color: #ffd700;
         }
 
         /* ОТЗЫВЫ */
         .reviews-section {
             margin: 80px 0;
             overflow: hidden;
+        }
+
+        .reviews-section h2 {
+            font-size: clamp(2rem, 6vw, 3rem);
+            word-break: break-word;
         }
 
         .reviews-track {
@@ -364,14 +390,15 @@
             margin: 0 10px;
             background: rgba(255,255,255,0.03);
             border-radius: 30px;
-            padding: 40px;
+            padding: 40px 30px;
             border: 1px solid rgba(255,215,0,0.1);
             backdrop-filter: blur(10px);
+            word-break: break-word;
         }
 
         .review-text {
-            font-size: 1.1rem;
-            line-height: 1.8;
+            font-size: clamp(0.95rem, 2.5vw, 1.1rem);
+            line-height: 1.7;
             color: #cccccc;
             font-style: italic;
             margin-bottom: 20px;
@@ -379,14 +406,14 @@
 
         .review-author {
             font-family: 'Playfair Display', serif;
-            font-size: 1.3rem;
+            font-size: clamp(1.1rem, 3vw, 1.3rem);
             color: #ffd700;
             margin-bottom: 5px;
         }
 
         .review-project {
             color: #666;
-            font-size: 0.9rem;
+            font-size: 0.85rem;
         }
 
         .review-nav {
@@ -419,7 +446,7 @@
         /* КОНТАКТЫ */
         .contacts-grid {
             display: grid;
-            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
             gap: 30px;
             margin: 80px 0;
         }
@@ -427,11 +454,12 @@
         .contact-card {
             background: rgba(255,255,255,0.03);
             border-radius: 40px;
-            padding: 50px;
+            padding: 40px 30px;
             text-align: center;
             border: 1px solid rgba(255,215,0,0.1);
             backdrop-filter: blur(10px);
             transition: 0.3s;
+            word-break: break-word;
         }
 
         .contact-card:hover {
@@ -440,12 +468,12 @@
         }
 
         .contact-icon {
-            font-size: 3rem;
+            font-size: 2.5rem;
             margin-bottom: 20px;
         }
 
         .contact-label {
-            font-size: 0.9rem;
+            font-size: 0.85rem;
             text-transform: uppercase;
             color: #ffd700;
             letter-spacing: 3px;
@@ -453,21 +481,23 @@
         }
 
         .contact-value {
-            font-size: 1.4rem;
+            font-size: clamp(1.1rem, 3vw, 1.4rem);
             color: white;
             font-weight: 500;
             margin-bottom: 20px;
+            word-break: break-word;
         }
 
         .contact-btn {
             display: inline-block;
-            padding: 12px 30px;
+            padding: 10px 25px;
             border: 2px solid #ffd700;
             border-radius: 60px;
             color: white;
             text-decoration: none;
             transition: 0.3s;
             font-weight: 500;
+            font-size: 0.95rem;
         }
 
         .contact-btn:hover {
@@ -482,13 +512,147 @@
             color: #666;
             font-size: 0.9rem;
             border-top: 1px solid rgba(255,215,0,0.1);
+            word-break: break-word;
+        }
+
+        /* АДАПТАЦИЯ */
+        @media (max-width: 992px) {
+            .review-card {
+                flex: 0 0 calc(50% - 20px);
+            }
         }
 
         @media (max-width: 768px) {
-            .showreel-title { font-size: 2rem; }
-            .projects-grid { grid-template-columns: 1fr; }
-            .review-card { flex: 0 0 calc(100% - 20px); }
-            .stat-number { font-size: 3rem; }
+            .navbar {
+                flex-direction: column;
+                text-align: center;
+            }
+
+            .showreel {
+                height: 50vh;
+            }
+
+            .showreel-title {
+                font-size: 2rem;
+                letter-spacing: 3px;
+            }
+
+            .projects-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .review-card {
+                flex: 0 0 calc(100% - 20px);
+            }
+
+            .stat-number {
+                font-size: 2.5rem;
+            }
+        }
+
+        @media (max-width: 600px) {
+            .filter-btn {
+                white-space: normal;
+                padding: 10px 20px;
+                font-size: 0.8rem;
+            }
+
+            .showreel {
+                height: 40vh;
+            }
+
+            .showreel-title {
+                font-size: 1.5rem;
+            }
+
+            .showreel-play {
+                font-size: 3rem;
+            }
+
+            .project-meta {
+                flex-direction: column;
+                gap: 5px;
+            }
+
+            .contact-card {
+                padding: 30px 20px;
+            }
+        }
+
+        @media (max-width: 480px) {
+            .showreel {
+                height: 35vh;
+            }
+
+            .showreel-title {
+                font-size: 1.2rem;
+                letter-spacing: 2px;
+            }
+
+            .stat-item {
+                padding: 30px 20px;
+            }
+
+            .stat-number {
+                font-size: 2rem;
+            }
+
+            .stat-label {
+                font-size: 0.8rem;
+            }
+
+            .project-title {
+                font-size: 1.2rem;
+            }
+
+            .review-card {
+                padding: 30px 20px;
+            }
+
+            .review-text {
+                font-size: 0.9rem;
+            }
+
+            .review-author {
+                font-size: 1.1rem;
+            }
+
+            .contact-value {
+                font-size: 1.1rem;
+            }
+
+            .player-close {
+                top: 15px;
+                right: 20px;
+                font-size: 2rem;
+            }
+        }
+
+        @media (max-width: 360px) {
+            .logo {
+                font-size: 1.4rem;
+            }
+
+            .nav-links {
+                gap: 15px;
+                justify-content: center;
+            }
+
+            .nav-links a {
+                font-size: 0.8rem;
+            }
+
+            .showreel-title {
+                font-size: 1rem;
+            }
+
+            .showreel-play {
+                font-size: 2.5rem;
+            }
+
+            .project-play {
+                font-size: 2rem;
+            }
         }
     </style>
 </head>
@@ -498,7 +662,7 @@
 
     <div class="container">
 
-        <!-- НАВИГАЦИЯ -->
+        <!-- НАВИГАЦИЯ (ИСПРАВЛЕНО) -->
         <nav class="navbar">
             <div class="logo">DMITRY FILMS</div>
             <div class="nav-links">
@@ -509,7 +673,7 @@
             </div>
         </nav>
 
-        <!-- ШОУРИЛ -->
+        <!-- ШОУРИЛ (ИСПРАВЛЕНО) -->
         <section id="showreel" class="showreel" onclick="playShowreel()">
             <video loop muted autoplay poster="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='100%25' height='100%25' viewBox='0 0 1200 600'%3E%3Crect width='1200' height='600' fill='%231a1a1a'/%3E%3Ctext x='50%25' y='50%25' text-anchor='middle' fill='%23ffd700' font-size='40' dy='.3em'%3EШОУРИЛ 2026%3C/text%3E%3C/svg%3E">
                 <source src="#" type="video/mp4">
@@ -520,7 +684,7 @@
             </div>
         </section>
 
-        <!-- СТАТИСТИКА -->
+        <!-- СТАТИСТИКА (ИСПРАВЛЕНО) -->
         <section class="stats-grid">
             <div class="stat-item">
                 <div class="stat-number">150+</div>
@@ -540,7 +704,7 @@
             </div>
         </section>
 
-        <!-- ФИЛЬТРЫ -->
+        <!-- ФИЛЬТРЫ (ИСПРАВЛЕНО) -->
         <div class="filters">
             <button class="filter-btn active" onclick="filterProjects('all')">все</button>
             <button class="filter-btn" onclick="filterProjects('wedding')">wedding</button>
@@ -548,94 +712,94 @@
             <button class="filter-btn" onclick="filterProjects('promo')">promo</button>
         </div>
 
-        <!-- СЕТКА ПРОЕКТОВ -->
-    <section id="projects" class="projects-grid">
-        <!-- Wedding 1 -->
-        <div class="project-card" data-category="wedding" onclick="openPlayer('Мария и Александр', 'wedding')">
-            <img class="project-thumbnail" src="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='400' height='225' viewBox='0 0 400 225'%3E%3Crect width='400' height='225' fill='%232a2a2a'/%3E%3Ctext x='50%25' y='50%25' text-anchor='middle' fill='%23ffd700' font-size='20' dy='.3em'%3EСвадьба%3C/text%3E%3C/svg%3E" alt="Свадьба">
-            <div class="project-play">▶</div>
-            <div class="project-overlay">
-                <div class="project-category">wedding</div>
-                <div class="project-title">Мария и Александр</div>
-                <div class="project-meta">
-                    <span>⏱️ 4:32</span>
-                    <span>📅 2026</span>
+        <!-- СЕТКА ПРОЕКТОВ (ИСПРАВЛЕНО) -->
+        <section id="projects" class="projects-grid">
+            <!-- Wedding 1 -->
+            <div class="project-card" data-category="wedding" onclick="openPlayer('Мария и Александр', 'wedding')">
+                <img class="project-thumbnail" src="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='400' height='225' viewBox='0 0 400 225'%3E%3Crect width='400' height='225' fill='%232a2a2a'/%3E%3Ctext x='50%25' y='50%25' text-anchor='middle' fill='%23ffd700' font-size='20' dy='.3em'%3EСвадьба%3C/text%3E%3C/svg%3E" alt="Свадьба">
+                <div class="project-play">▶</div>
+                <div class="project-overlay">
+                    <div class="project-category">wedding</div>
+                    <div class="project-title">Мария и Александр</div>
+                    <div class="project-meta">
+                        <span>⏱️ 4:32</span>
+                        <span>📅 2026</span>
+                    </div>
                 </div>
             </div>
-        </div>
-    
-        <!-- Wedding 2 -->
-        <div class="project-card" data-category="wedding" onclick="openPlayer('Екатерина и Дмитрий', 'wedding')">
-            <img class="project-thumbnail" src="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='400' height='225' viewBox='0 0 400 225'%3E%3Crect width='400' height='225' fill='%23333333'/%3E%3Ctext x='50%25' y='50%25' text-anchor='middle' fill='%23ffd700' font-size='20' dy='.3em'%3EСвадьба%3C/text%3E%3C/svg%3E" alt="Свадьба">
-            <div class="project-play">▶</div>
-            <div class="project-overlay">
-                <div class="project-category">wedding</div>
-                <div class="project-title">Екатерина и Дмитрий</div>
-                <div class="project-meta">
-                    <span>⏱️ 5:17</span>
-                    <span>📅 2025</span>
+        
+            <!-- Wedding 2 -->
+            <div class="project-card" data-category="wedding" onclick="openPlayer('Екатерина и Дмитрий', 'wedding')">
+                <img class="project-thumbnail" src="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='400' height='225' viewBox='0 0 400 225'%3E%3Crect width='400' height='225' fill='%23333333'/%3E%3Ctext x='50%25' y='50%25' text-anchor='middle' fill='%23ffd700' font-size='20' dy='.3em'%3EСвадьба%3C/text%3E%3C/svg%3E" alt="Свадьба">
+                <div class="project-play">▶</div>
+                <div class="project-overlay">
+                    <div class="project-category">wedding</div>
+                    <div class="project-title">Екатерина и Дмитрий</div>
+                    <div class="project-meta">
+                        <span>⏱️ 5:17</span>
+                        <span>📅 2025</span>
+                    </div>
                 </div>
             </div>
-        </div>
-    
-        <!-- Events 1 -->
-        <div class="project-card" data-category="events" onclick="openPlayer('Фестиваль Лето', 'events')">
-            <img class="project-thumbnail" src="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='400' height='225' viewBox='0 0 400 225'%3E%3Crect width='400' height='225' fill='%23424242'/%3E%3Ctext x='50%25' y='50%25' text-anchor='middle' fill='%23ffd700' font-size='20' dy='.3em'%3EФестиваль%3C/text%3E%3C/svg%3E" alt="Фестиваль">
-            <div class="project-play">▶</div>
-            <div class="project-overlay">
-                <div class="project-category">events</div>
-                <div class="project-title">Фестиваль Лето</div>
-                <div class="project-meta">
-                    <span>⏱️ 3:45</span>
-                    <span>📅 2026</span>
+        
+            <!-- Events 1 -->
+            <div class="project-card" data-category="events" onclick="openPlayer('Фестиваль Лето', 'events')">
+                <img class="project-thumbnail" src="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='400' height='225' viewBox='0 0 400 225'%3E%3Crect width='400' height='225' fill='%23424242'/%3E%3Ctext x='50%25' y='50%25' text-anchor='middle' fill='%23ffd700' font-size='20' dy='.3em'%3EФестиваль%3C/text%3E%3C/svg%3E" alt="Фестиваль">
+                <div class="project-play">▶</div>
+                <div class="project-overlay">
+                    <div class="project-category">events</div>
+                    <div class="project-title">Фестиваль Лето</div>
+                    <div class="project-meta">
+                        <span>⏱️ 3:45</span>
+                        <span>📅 2026</span>
+                    </div>
                 </div>
             </div>
-        </div>
-    
-        <!-- Events 2 -->
-        <div class="project-card" data-category="events" onclick="openPlayer('Корпоратив Газпром', 'events')">
-            <img class="project-thumbnail" src="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='400' height='225' viewBox='0 0 400 225'%3E%3Crect width='400' height='225' fill='%234d4d4d'/%3E%3Ctext x='50%25' y='50%25' text-anchor='middle' fill='%23ffd700' font-size='20' dy='.3em'%3EКорпоратив%3C/text%3E%3C/svg%3E" alt="Корпоратив">
-            <div class="project-play">▶</div>
-            <div class="project-overlay">
-                <div class="project-category">events</div>
-                <div class="project-title">Корпоратив Газпром</div>
-                <div class="project-meta">
-                    <span>⏱️ 6:20</span>
-                    <span>📅 2025</span>
+        
+            <!-- Events 2 -->
+            <div class="project-card" data-category="events" onclick="openPlayer('Корпоратив Газпром', 'events')">
+                <img class="project-thumbnail" src="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='400' height='225' viewBox='0 0 400 225'%3E%3Crect width='400' height='225' fill='%234d4d4d'/%3E%3Ctext x='50%25' y='50%25' text-anchor='middle' fill='%23ffd700' font-size='20' dy='.3em'%3EКорпоратив%3C/text%3E%3C/svg%3E" alt="Корпоратив">
+                <div class="project-play">▶</div>
+                <div class="project-overlay">
+                    <div class="project-category">events</div>
+                    <div class="project-title">Корпоратив Газпром</div>
+                    <div class="project-meta">
+                        <span>⏱️ 6:20</span>
+                        <span>📅 2025</span>
+                    </div>
                 </div>
             </div>
-        </div>
-    
-        <!-- Promo 1 -->
-        <div class="project-card" data-category="promo" onclick="openPlayer('Ролик City Life', 'promo')">
-            <img class="project-thumbnail" src="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='400' height='225' viewBox='0 0 400 225'%3E%3Crect width='400' height='225' fill='%235a5a5a'/%3E%3Ctext x='50%25' y='50%25' text-anchor='middle' fill='%23ffd700' font-size='20' dy='.3em'%3EPromo%3C/text%3E%3C/svg%3E" alt="Promo">
-            <div class="project-play">▶</div>
-            <div class="project-overlay">
-                <div class="project-category">promo</div>
-                <div class="project-title">Ролик City Life</div>
-                <div class="project-meta">
-                    <span>⏱️ 1:30</span>
-                    <span>📅 2026</span>
+        
+            <!-- Promo 1 -->
+            <div class="project-card" data-category="promo" onclick="openPlayer('Ролик City Life', 'promo')">
+                <img class="project-thumbnail" src="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='400' height='225' viewBox='0 0 400 225'%3E%3Crect width='400' height='225' fill='%235a5a5a'/%3E%3Ctext x='50%25' y='50%25' text-anchor='middle' fill='%23ffd700' font-size='20' dy='.3em'%3EPromo%3C/text%3E%3C/svg%3E" alt="Promo">
+                <div class="project-play">▶</div>
+                <div class="project-overlay">
+                    <div class="project-category">promo</div>
+                    <div class="project-title">Ролик City Life</div>
+                    <div class="project-meta">
+                        <span>⏱️ 1:30</span>
+                        <span>📅 2026</span>
+                    </div>
                 </div>
             </div>
-        </div>
-    
-        <!-- Promo 2 -->
-        <div class="project-card" data-category="promo" onclick="openPlayer('Реклама Brand', 'promo')">
-            <img class="project-thumbnail" src="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='400' height='225' viewBox='0 0 400 225'%3E%3Crect width='400' height='225' fill='%23656565'/%3E%3Ctext x='50%25' y='50%25' text-anchor='middle' fill='%23ffd700' font-size='20' dy='.3em'%3EAd%3C/text%3E%3C/svg%3E" alt="Ad">
-            <div class="project-play">▶</div>
-            <div class="project-overlay">
-                <div class="project-category">promo</div>
-                <div class="project-title">Реклама Brand</div>
-                <div class="project-meta">
-                    <span>⏱️ 0:45</span>
-                    <span>📅 2025</span>
+        
+            <!-- Promo 2 -->
+            <div class="project-card" data-category="promo" onclick="openPlayer('Реклама Brand', 'promo')">
+                <img class="project-thumbnail" src="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='400' height='225' viewBox='0 0 400 225'%3E%3Crect width='400' height='225' fill='%23656565'/%3E%3Ctext x='50%25' y='50%25' text-anchor='middle' fill='%23ffd700' font-size='20' dy='.3em'%3EAd%3C/text%3E%3C/svg%3E" alt="Ad">
+                <div class="project-play">▶</div>
+                <div class="project-overlay">
+                    <div class="project-category">promo</div>
+                    <div class="project-title">Реклама Brand</div>
+                    <div class="project-meta">
+                        <span>⏱️ 0:45</span>
+                        <span>📅 2025</span>
+                    </div>
                 </div>
             </div>
-        </div>
-    </section>
+        </section>
 
-        <!-- ПЛЕЕР -->
+        <!-- ПЛЕЕР (ИСПРАВЛЕНО) -->
         <div class="player-section" id="player">
             <span class="player-close" onclick="closePlayer()">&times;</span>
             <div class="player-container">
@@ -646,9 +810,9 @@
             </div>
         </div>
 
-        <!-- ОТЗЫВЫ -->
+        <!-- ОТЗЫВЫ (ИСПРАВЛЕНО) -->
         <section id="reviews" class="reviews-section">
-            <h2 style="font-family: 'Playfair Display'; font-size: 3rem; color: #ffd700; text-align: center; margin-bottom: 40px;">отзывы</h2>
+            <h2 style="font-family: 'Playfair Display'; color: #ffd700; text-align: center; margin-bottom: 40px;">отзывы</h2>
             
             <div class="reviews-track" id="reviewsTrack">
                 <div class="review-card">
@@ -676,7 +840,7 @@
             </div>
         </section>
 
-        <!-- КОНТАКТЫ (Telegram + MAX + телефон) -->
+        <!-- КОНТАКТЫ (Telegram + MAX + телефон) (ИСПРАВЛЕНО) -->
         <section id="contacts" class="contacts-grid">
             <div class="contact-card">
                 <div class="contact-icon">✈️</div>
@@ -700,7 +864,7 @@
             </div>
         </section>
 
-        <!-- ПОДВАЛ -->
+        <!-- ПОДВАЛ (ИСПРАВЛЕНО) -->
         <footer class="footer">
             © 2026 · DMITRY FILMS · Видеограф
         </footer>
@@ -730,7 +894,7 @@
             const info = document.getElementById('playerInfo');
             const video = document.getElementById('playerVideo');
             
-            video.innerHTML = `<div style="width:100%; height:100%; background:#000; display:flex; align-items:center; justify-content:center; color:#ffd700; font-size:2rem;">🎬 ${title}<br>жанр: ${category}</div>`;
+            video.innerHTML = `<div style="width:100%; height:100%; background:#000; display:flex; align-items:center; justify-content:center; color:#ffd700; font-size:2rem; text-align:center; padding:20px;">🎬 ${title}<br>жанр: ${category}</div>`;
             info.innerHTML = `<h3 style="color:#ffd700;">${title}</h3><p style="color:#ccc;">Сейчас смотрите демо-версию</p>`;
             
             player.classList.add('active');
